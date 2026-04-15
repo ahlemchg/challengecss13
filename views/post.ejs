@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= post.title %> - DevInsights</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/" class="logo">
+                <i data-lucide="zap"></i> DevInsights
+            </a>
+            <ul>
+                <li><a href="/"><i data-lucide="layout-grid" style="width: 18px;"></i> Articles</a></li>
+                <li><a href="/create" class="btn"><i data-lucide="plus-circle" style="width: 18px;"></i> Write Post</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <article class="article-container">
+            <img src="<%= post.image %>" alt="<%= post.title %>" class="article-hero-image">
+            
+            <div class="article-header">
+                <span class="category-tag"><%= post.category %></span>
+                <h1><%= post.title %></h1>
+                <div class="article-meta">
+                    <div class="author-info">
+                        <div class="author-avatar"><i data-lucide="user" style="width: 14px;"></i></div>
+                        <span><%= post.author %></span>
+                    </div>
+                    <div class="author-info">
+                        <i data-lucide="calendar" style="width: 16px;"></i>
+                        <span><%= post.date %></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="article-content">
+                <%= post.content %>
+            </div>
+
+            <div style="margin-top: 6rem; text-align: center; display: flex; justify-content: center; gap: 1rem;">
+                <a href="/" class="btn btn-secondary">
+                    <i data-lucide="arrow-left"></i> Back to Articles
+                </a>
+                <a href="/<%= post._id %>/edit" class="btn" style="background: var(--accent-color);">
+                    <i data-lucide="edit"></i> Edit Post
+                </a>
+                <form action="/<%= post._id %>/delete" method="POST" style="display: inline;">
+                    <button type="submit" class="btn" style="background: var(--secondary-color);" onclick="return confirm('Are you sure you want to delete this post?')">
+                        <i data-lucide="trash-2"></i> Delete Post
+                    </button>
+                </form>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="logo"><i data-lucide="zap"></i> DevInsights</div>
+        <p>&copy; 2024 DevInsights. All rights reserved.</p>
+    </footer>
+
+    <script>
+      lucide.createIcons();
+    </script>
+</body>
+</html>

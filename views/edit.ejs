@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Post - DevInsights</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/" class="logo">
+                <i data-lucide="zap"></i> DevInsights
+            </a>
+            <ul>
+                <li><a href="/"><i data-lucide="layout-grid" style="width: 18px;"></i> Articles</a></li>
+                <li><a href="/create" class="btn"><i data-lucide="plus-circle" style="width: 18px;"></i> Write Post</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="form-card">
+            <div class="form-header">
+                <h1>Edit Article</h1>
+                <p style="color: var(--text-muted);">Update your article content below.</p>
+            </div>
+            
+            <form action="/<%= post._id %>/update" method="POST">
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label for="title">Article Title</label>
+                        <input type="text" id="title" name="title" value="<%= post.title %>" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" name="category">
+                            <option value="Technology" <%= post.category === 'Technology' ? 'selected' : '' %>>Technology</option>
+                            <option value="Backend" <%= post.category === 'Backend' ? 'selected' : '' %>>Backend</option>
+                            <option value="Frontend" <%= post.category === 'Frontend' ? 'selected' : '' %>>Frontend</option>
+                            <option value="Design" <%= post.category === 'Design' ? 'selected' : '' %>>Design</option>
+                            <option value="Career" <%= post.category === 'Career' ? 'selected' : '' %>>Career</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="icon">Icon (Lucide name)</label>
+                        <select id="icon" name="icon">
+                            <option value="file-text" <%= post.icon === 'file-text' ? 'selected' : '' %>>Document</option>
+                            <option value="code" <%= post.icon === 'code' ? 'selected' : '' %>>Code</option>
+                            <option value="cpu" <%= post.icon === 'cpu' ? 'selected' : '' %>>Technology</option>
+                            <option value="layout" <%= post.icon === 'layout' ? 'selected' : '' %>>Frontend</option>
+                            <option value="server" <%= post.icon === 'server' ? 'selected' : '' %>>Backend</option>
+                            <option value="palette" <%= post.icon === 'palette' ? 'selected' : '' %>>Design</option>
+                            <option value="briefcase" <%= post.icon === 'briefcase' ? 'selected' : '' %>>Career</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="image">Cover Image URL</label>
+                        <input type="url" id="image" name="image" value="<%= post.image %>" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="content">Article Content</label>
+                        <textarea id="content" name="content" required style="height: 300px;"><%= post.content %></textarea>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 1rem; margin-top: 3rem;">
+                    <button type="submit" class="btn">
+                        <i data-lucide="save"></i> Update Article
+                    </button>
+                    <a href="/<%= post._id %>" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <div class="logo"><i data-lucide="zap"></i> DevInsights</div>
+        <p>&copy; 2024 DevInsights. All rights reserved.</p>
+    </footer>
+
+    <script>
+      lucide.createIcons();
+    </script>
+</body>
+</html>

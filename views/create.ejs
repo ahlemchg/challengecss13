@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Write New Post - DevInsights</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/" class="logo">
+                <i data-lucide="zap"></i> DevInsights
+            </a>
+            <ul>
+                <li><a href="/"><i data-lucide="layout-grid" style="width: 18px;"></i> Articles</a></li>
+                <li><a href="/create" class="btn"><i data-lucide="plus-circle" style="width: 18px;"></i> Write Post</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="form-card">
+            <div class="form-header">
+                <h1>Create New Article</h1>
+                <p style="color: var(--text-muted);">Share your knowledge with the world.</p>
+            </div>
+            
+            <form action="/" method="POST">
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label for="title">Article Title</label>
+                        <input type="text" id="title" name="title" placeholder="Enter a catchy title..." required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" name="category">
+                            <option value="Technology">Technology</option>
+                            <option value="Backend">Backend</option>
+                            <option value="Frontend">Frontend</option>
+                            <option value="Design">Design</option>
+                            <option value="Career">Career</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="icon">Icon (Lucide name)</label>
+                        <select id="icon" name="icon">
+                            <option value="file-text">Document</option>
+                            <option value="code">Code</option>
+                            <option value="cpu">Technology</option>
+                            <option value="layout">Frontend</option>
+                            <option value="server">Backend</option>
+                            <option value="palette">Design</option>
+                            <option value="briefcase">Career</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="image">Cover Image URL</label>
+                        <input type="url" id="image" name="image" placeholder="https://images.unsplash.com/photo-..." required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="content">Article Content</label>
+                        <textarea id="content" name="content" placeholder="Write your thoughts here..." required style="height: 300px;"></textarea>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 1rem; margin-top: 3rem;">
+                    <button type="submit" class="btn">
+                        <i data-lucide="send"></i> Publish Article
+                    </button>
+                    <a href="/" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <div class="logo"><i data-lucide="zap"></i> DevInsights</div>
+        <p>&copy; 2024 DevInsights. All rights reserved.</p>
+    </footer>
+
+    <script>
+      lucide.createIcons();
+    </script>
+</body>
+</html>
